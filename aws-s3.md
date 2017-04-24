@@ -1,4 +1,12 @@
-## Enable public readable buckets
+### Install necessary package
+
+```bash
+composer require league/flysystem-aws-s3-v3
+```
+
+This will install a required package needed for uploading your files into S3.
+
+### Enable public readable buckets
 
 Use the following bucket policy.
 
