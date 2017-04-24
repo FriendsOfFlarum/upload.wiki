@@ -25,4 +25,4 @@ Use the following bucket policy.
 
 > Replace `bucket` with your bucket name.
 
-- [Source](https://www.devroom.io/2010/12/24/public-readable-amazon-s3-bucket-policy/)
+- [Thanks Ariejan De Vroom - Source](https://www.devroom.io/2010/12/24/public-readable-amazon-s3-bucket-policy/)
