@@ -1,5 +1,7 @@
 You can create custom templates for FoF Upload.
 
+> :warning: Custom templates are broken since the Media Manager was added. See https://github.com/FriendsOfFlarum/upload/issues/281
+
 Two interfaces are available:
 
 - `FoF\Upload\Contracts\Template`: the base interface for templates.
@@ -11,7 +13,7 @@ The `Template` interface contains:
 - `name` and `description` are used by the admin panel.
 - `preview` is the text inserted in the editor once the file is successfully uploaded.
 
-Templates can be registered by calling `FoF\Upload\Helpers\Settings::addRenderTemplate` from a service provider.
+Templates can be registered by calling `FoF\Upload\Helpers\Util::addRenderTemplate` from a service provider.
 
 The code below shows an example where we insert an image using bbcode that's already added by another extension (in this case, the bbcode extension). This code could be part of an extension or added to the local `extend.php` of your forum.
 
@@ -20,10 +22,9 @@ The code below shows an example where we insert an image using bbcode that's alr
 
 use Flarum\Extend;
 use Flarum\Foundation\AbstractServiceProvider;
-use Flarum\Foundation\Application;
 use FoF\Upload\Contracts\Template;
 use FoF\Upload\File;
-use FoF\Upload\Helpers\Settings;
+use FoF\Upload\Helpers\Util;
 
 class MyTemplate implements Template
 {
@@ -52,13 +53,12 @@ class MyServiceProvider extends AbstractServiceProvider
 {
     public function register()
     {
-        $this->app->make(Settings::class)->addRenderTemplate($this->app->make(MyTemplate::class));
+        $this->container->make(Util::class)->addRenderTemplate($this->container->make(MyTemplate::class));
     }
 }
 
 return [
-    new Extend\Compat(function (Application $app) {
-        $app->register(MyServiceProvider::class);
-    }),
+    (new Extend\ServiceProvider())
+        ->register(MyServiceProvider::class),
 ];
 ```
