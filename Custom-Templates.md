@@ -1,11 +1,9 @@
 You can create custom templates for FoF Upload.
 
-> :warning: Custom templates are broken since the Media Manager was added. See https://github.com/FriendsOfFlarum/upload/issues/281
-
 Two interfaces are available:
 
 - `FoF\Upload\Contracts\Template`: the base interface for templates.
-- `FoF\Upload\Contracts\TextFormatterTemplate`: an additional interface for templates that want to register a bbcode in TextFormatter. We recommend you not use this and instead register your bbcode manually to minimize the risk of breaking changes.
+- `FoF\Upload\Contracts\TextFormatterTemplate`: an additional interface for templates that want to register a BBCode in TextFormatter. We do **not** recommend using this: instead register your BBCode(s) manually to minimize the risk of breaking changes.
 
 The `Template` interface contains:
 
