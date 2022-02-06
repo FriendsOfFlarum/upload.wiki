@@ -60,3 +60,5 @@ return [
         ->register(MyServiceProvider::class),
 ];
 ```
+
+Don't forget to add `fof/upload` as either a dependency (`*` version is fine) or an [optional dependency](https://docs.flarum.org/extend/extending-extensions/#optional-dependencies) to your extension in `composer.json`, to ensure your service provider runs after FoF Upload's own service providers.
