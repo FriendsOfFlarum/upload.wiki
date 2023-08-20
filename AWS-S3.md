@@ -1,7 +1,7 @@
 ### Install necessary package
 
 ```bash
-composer require league/flysystem-aws-s3-v3:1.*
+composer require league/flysystem-aws-s3-v3 "1.*"
 ```
 
 This will install a required package needed for uploading your files into S3.
