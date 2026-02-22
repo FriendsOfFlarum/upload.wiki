@@ -1,7 +1,13 @@
 ### Install necessary package
 
+For Flarum `1.x`:
 ```bash
 composer require league/flysystem-aws-s3-v3 "1.*"
+```
+
+For Flarum `2.x`:
+```bash
+composer require league/flysystem-aws-s3-v3 "3.*"
 ```
 
 This will install a required package needed for uploading your files into S3.
